@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Light Mode (Default) */
+  --cream: #F4EFE4;
+  --red: #E8231A;
+  --pink-light: #F5C0BE;
+  --blue-light: #B0D8E8;
+  --teal-dark: #2C5F6A;
+  --yellow: #F5D800;
+  --lavender: #D2C4D5;
+  --white: #FFFFFF;
+  --black: #000000;
+  --brown-dark: #2A1B18;
+  --text-main: #000000;
+  --text-muted: #666666;
+  --border-color: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] {
+  /* Dark Mode */
+  --cream: #121212;
+  --red: #ff473e;
+  --pink-light: #2a1616;
+  --blue-light: #16242b;
+  --teal-dark: #5eead4;
+  --yellow: #fde047;
+  --lavender: #2d2430;
+  --white: #1e1e1e;
+  --black: #ffffff;
+  --brown-dark: #e5e5e5;
+  --text-main: #ffffff;
+  --text-muted: #a3a3a3;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: initial; /* Lenis handles smooth scrolling */
+}
+
+body {
+  font-family: 'Barlow Condensed', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  cursor: none; /* For custom cursor */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C91E16;
+}
