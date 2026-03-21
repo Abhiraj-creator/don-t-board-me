@@ -78,36 +78,38 @@ const ProcessCards = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="process-pin" id="process">
-      <span className="process-pin__label">HOW IT WORKS</span>
-      <div className="process-pin__container">
-        {cards.map((card, i) => (
-          <div 
-            key={i} 
-            className="process-card-row"
-            ref={(el) => (cardsRef.current[i] = el)}
-          >
-            <div className="process-card-row__tab">PROCESS</div>
-            
-            <div className="process-card-row__content">
-              <h3 className="process-card-row__title">{card.title}</h3>
-              <div className="process-card-row__num">{card.num}</div>
-              <p className="process-card-row__desc">{card.desc}</p>
-            </div>
-            
-            <div className="process-card-row__bottom">
-              <div 
-                className="process-card-row__badge" 
-                style={{ backgroundColor: card.badgeBg }}
-              >
-                {card.badge}
+    <div className="process-pin-wrapper">
+      <section ref={sectionRef} className="process-pin" id="process">
+        <span className="process-pin__label">HOW IT WORKS</span>
+        <div className="process-pin__container">
+          {cards.map((card, i) => (
+            <div 
+              key={i} 
+              className="process-card-row"
+              ref={(el) => (cardsRef.current[i] = el)}
+            >
+              <div className="process-card-row__tab">PROCESS</div>
+              
+              <div className="process-card-row__content">
+                <h3 className="process-card-row__title">{card.title}</h3>
+                <div className="process-card-row__num">{card.num}</div>
+                <p className="process-card-row__desc">{card.desc}</p>
               </div>
-              <card.Illustration />
+              
+              <div className="process-card-row__bottom">
+                <div 
+                  className="process-card-row__badge" 
+                  style={{ backgroundColor: card.badgeBg }}
+                >
+                  {card.badge}
+                </div>
+                <card.Illustration />
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-    </section>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 };
 

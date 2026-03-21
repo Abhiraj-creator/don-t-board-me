@@ -1,40 +1,41 @@
 import { useState, useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import { Link } from 'react-router-dom';
 
 import './BubbleMenu.css';
 
 const DEFAULT_ITEMS = [
   {
     label: 'home',
-    href: '#',
+    href: '/',
     ariaLabel: 'Home',
     rotation: -8,
     hoverStyles: { bgColor: '#3b82f6', textColor: '#ffffff' }
   },
   {
     label: 'about',
-    href: '#',
+    href: '/about',
     ariaLabel: 'About',
     rotation: 8,
     hoverStyles: { bgColor: '#10b981', textColor: '#ffffff' }
   },
   {
     label: 'projects',
-    href: '#',
-    ariaLabel: 'Documentation',
+    href: '/services',
+    ariaLabel: 'Services',
     rotation: 8,
-    hoverStyles: { bgColor: '#f59e0b', textColor: '#ffffff' }
+    hoverStyles: { bgColor: '#fff', textColor: '#ffffff' }
   },
   {
     label: 'blog',
-    href: '#',
-    ariaLabel: 'Blog',
+    href: '/pricing',
+    ariaLabel: 'Pricing',
     rotation: 8,
     hoverStyles: { bgColor: '#ef4444', textColor: '#ffffff' }
   },
   {
     label: 'contact',
-    href: '#',
+    href: '/contact',
     ariaLabel: 'Contact',
     rotation: -8,
     hoverStyles: { bgColor: '#8b5cf6', textColor: '#ffffff' }
@@ -72,6 +73,10 @@ export default function BubbleMenu({
     if (nextState) setShowOverlay(true);
     setIsMenuOpen(nextState);
     onMenuClick?.(nextState);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
   };
 
   useEffect(() => {
@@ -179,9 +184,10 @@ export default function BubbleMenu({
           <ul className="pill-list" role="menu" aria-label="Menu links">
             {menuItems.map((item, idx) => (
               <li key={idx} role="none" className="pill-col">
-                <a
+                <Link
                   role="menuitem"
-                  href={item.href}
+                  to={item.href}
+                  onClick={closeMenu}
                   aria-label={item.ariaLabel || item.label}
                   className="pill-link"
                   style={{
@@ -203,7 +209,7 @@ export default function BubbleMenu({
                   >
                     {item.label}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

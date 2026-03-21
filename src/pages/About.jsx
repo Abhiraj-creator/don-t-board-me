@@ -31,11 +31,11 @@ const About = () => {
           <p className="about-lead">
             FOUNDED IN 2020, WE BELIEVE EVERY PET DESERVES TO BE TREATED LIKE ROYALTY IN THE COMFORT OF THEIR OWN HOME.
           </p>
-          <br/>
+          
           <p>
             When we started Don't Board Me, we had one simple mission: to provide the level of care we demanded for our own pets. Boarding facilities can be stressful, loud, and impersonal. We wanted to change the paradigm.
           </p>
-          <br/>
+          
           <p>
             Our team consists of bonded, insured, and thoroughly background-checked pet lovers who undergo strict training in animal behavior and first aid. We don't just walk your dog; we become their trusted friend and your peace of mind.
           </p>
